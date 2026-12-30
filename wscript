@@ -21,6 +21,10 @@ def configure(ctx):
     Universal configuration: add your change prior to calling ctx.load('pebble_sdk').
     """
     ctx.load('pebble_sdk')
+    # Pebble and Pebble Steel are short of memory: optimising all the files together makes the program smaller
+    if 'aplite' in ctx.all_envs:
+        ctx.all_envs['aplite'].append_value('CFLAGS', ['-flto'])
+        ctx.all_envs['aplite'].append_value('LINKFLAGS', ['-flto'])
 
 
 def build(ctx):

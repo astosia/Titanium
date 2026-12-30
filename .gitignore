@@ -15,7 +15,7 @@ package-lock.json
 
 # Ignore tools & screenshots
 tools/
-screenshots/
+Screenshots/
 
 *Zone.Identifier
 *Copy.Identifier

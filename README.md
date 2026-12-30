@@ -1,11 +1,22 @@
 # Titanium
 Analogue Watchface with a shadow
 
+- Round dial, or a rectangular one on rectangular watches
+- A dial and bezel in the theme's colour, or each in a flat colour of its own
+- Patterns for the dial, the bezel or both on colour watches, the same or different: Rose, Sunburst, Hammered, Fumé, Enamel and Textured
 - Colours are configurable
-- Optional second hand
+- Optional second hand, in four thicknesses
+- Shake to move the hands off the text and date for a moment
+- Optional sleep mode, which stops the second hand and all updates while you're asleep, during Quiet Time or at set hours
 - "BT is disconnected" & "Quiet time is on" icons
-- Vibrate on BT disconnect
-- Day of the week autotranslates per watch language
+- Vibrate on BT disconnect, and a short buzz on reconnect
+- Date window that matches the bezel, or in your own colours
+- Settings page with a live preview
+- Two lines of text: battery, the date, your own text, steps, the weather, sunrise and sunset, the moon, another time zone, or any of the Pebble app's five complications, with an optional battery line between them (no weather, sun, moon or steps on Pebble and Pebble Steel)
+- Weather from Open-Meteo, or OpenWeatherMap with your own key
+- Date window on the right, on the left or at the bottom, which moves out of the hands' way
+- Shadows with five offsets
+- Eight date formats, in 11 languages: English, Spanish, French, German, Italian, Portuguese, Swedish, Danish, Norwegian, Finnish and Dutch
 
 
 Basalt (Peble Time and Pebble Time Steel)

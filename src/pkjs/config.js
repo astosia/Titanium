@@ -1,209 +1,332 @@
-module.exports = [
-  {
-    "type": "heading",
-    "defaultValue": "Titanium"
-  },
-  {
-    "type": "text",
-    "defaultValue": "<p>by astosia</p>"
-  },
-  {
-    "type": "section",
-    "items": [
-      {
-        "type": "heading",
-        "defaultValue": "Features"
-      },
-      {
-        "type": "toggle",
-        "messageKey": "VibeOn",
-        "label": "Vibrate on Bluetooth disconnect during Quiet Time",
-        "description": "If set to off, will still vibrate on disconnect, but not during quiet time",
-        "defaultValue": false
-      },
-      {
-        "type": "toggle",
-        "label": "Date visible",
-        "messageKey": "EnableDate",
-        "defaultValue": true
-      },
-      {
-        "type": "toggle",
-        "label": "Seconds hand visible",
-        "messageKey": "EnableSecondsHand",
-        "defaultValue": true
-      },
-      {
-        "type": "slider",
-        "messageKey": "SecondsVisibleTime",
-        "defaultValue": 135,
-        "label": "Seconds hand visibility",
-        "description": "Visibility of seconds hand, in seconds. Timer starts after a tap, shake, or watchface launch. Setting to max value will keep the seconds hand permanently on",
-        "min": 15,
-        "max": 135,
-        "step": 15
-      }
-    ]
-  },
-  {
-    "type": "section",
-    "capabilities": [ "COLOR" ],
-    "items": [
-      {
-        "type": "heading",
-        "defaultValue": "Colours"
-      },
-      {
-        "type": "color",
-        "label": "Background Colour",
-        "messageKey": "BackgroundColor1",
-        "defaultValue": "FFFFFF"
-      },
-      {
-        "type": "color",
-        "label": "Shadow Colour",
-        "messageKey": "BackgroundColor2",
-        "defaultValue": "AAAAAA"
-      },
-      {
-        "type": "color",
-        "label": "Tickmark Border Colour",
-        "messageKey": "TextColor2",
-        "defaultValue": "000000"
-      },
-      {
-        "type": "color",
-        "label": "6 & 12 Digits Border Colour",
-        "messageKey": "TextColor3",
-        "defaultValue": "000000"
-      },
-      {
-        "type": "color",
-        "label": "Hours Hand Fill Colour",
-        "messageKey": "HoursHandColor",
-        "defaultValue": "FFFFFF"
-      },
-      {
-        "type": "color",
-        "label": "Hours Hand Border Colour",
-        "messageKey": "HoursHandBorderColor",
-        "defaultValue": "000000"
-      },
-      {
-        "type": "color",
-        "label": "Minutes Hand Fill Color",
-        "messageKey": "MinutesHandColor",
-        "defaultValue": "FFFFFF"
-      },
-      {
-        "type": "color",
-        "label": "Minutes Hand Border Color",
-        "messageKey": "MinutesHandBorderColor",
-        "defaultValue": "000000"
-      },
-      {
-        "type": "color",
-        "label": "Seconds Hand Colour",
-        "messageKey": "SecondsHandColor",
-        "defaultValue": "FF5500"
-      },
-      {
-        "type": "color",
-        "label": "Date Colour",
-        "messageKey": "DateColor",
-        "defaultValue": "000000"
-      },
-      {
-        "type": "color",
-        "label": "Quiet Time and Bluetooth Icon Colour",
-        "messageKey": "BTQTColor",
-        "defaultValue": "000000"
-      }
-    ]
-  },
-  {
-    "type": "section",
-    "capabilities": [ "BW" ],
-    "items": [
-      {
-        "type": "heading",
-        "defaultValue": "Colours"
-      },
-      {
-        "type": "color",
-        "label": "Background Colour",
-        "messageKey": "BWBackgroundColor1",
-        "defaultValue": "FFFFFF"
-      },
-      {
-        "type": "color",
-        "label": "Shadow Colour",
-        "messageKey": "BWBackgroundColor2",
-        "defaultValue": "AAAAAA",
-        "allowGray": true
-      },
-      {
-        "type": "color",
-        "label": "Tickmark & Digits Colour",
-        "messageKey": "BWTextColor2",
-        "defaultValue": "000000"
-      },
-      {
-        "type": "color",
-        "label": "Hands Fill Colour",
-        "messageKey": "BWTextColor1",
-        "defaultValue": "FFFFFF"
-      },
-      {
-        "type": "color",
-        "label": "Hands Colour",
-        "messageKey": "BWTextColor2",
-        "defaultValue": "000000"
-      },
-      {
-        "type": "color",
-        "label": "Date Colour",
-        "messageKey": "BWDateColor",
-        "defaultValue": "000000"
-      },
-      {
-        "type": "color",
-        "label": "Quiet Time and Bluetooth Icon Colour",
-        "messageKey": "BWBTQTColor",
-        "defaultValue": "000000"
-      }
-      //,
-       // {
-       //   "type": "radiogroup",
-       // "messageKey": "BWTheme",
-       //   "label": "White or Black",
-       //   "description": "<img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAS4AAACoCAYAAABe3gMyAAAAxHpUWHRSYXcgcHJvZmlsZSB0eXBlIGV4aWYAAHjabVDRDUMhCPx3io4gHPpwHNtnk27Q8YuiybPtJcIJeAKhvV/PcOtgkiDp0FxyjgYpUrga0eiow1KUYQe4TUZ7PNT1iC0E8/CrZve04vPB8lSNpYuQPmbivieKTH39EmJ36B11fk6hMoXAnqApUH2smIse1xHuLe5QP6Eb0b3tn/th2zuT/QPmBoJtCoB6A+gnBVQjxSwh90IrqJARSVgj2UL+7WkhfAB77VmMECyx4QAAAYVpQ0NQSUNDIHByb2ZpbGUAAHicfZE9SMNAHMVfU6UqFRU7iDhkqA5iQVTEsVSxCBZKW6FVB5NLv6BJQ5Li4ii4Fhz8WKw6uDjr6uAqCIIfIO6Ck6KLlPi/ptAixoPjfry797h7Bwi1ElPNjjCgapaRiEbEdGZV9L2iG/0YwCTGJWbqseRiCq7j6x4evt6FeJb7uT9Hr5I1GeARicNMNyziDeLZTUvnvE8cYAVJIT4nnjDogsSPXJcdfuOcb7DAMwNGKjFPHCAW820stzErGCrxDHFQUTXKF9IOK5y3OKulCmvek7/Qn9VWklynOYIolhBDHCJkVFBECRZCtGqkmEjQfsTFP9zwx8klk6sIRo4FlKFCavjB/+B3t2ZuespJ8keAzhfb/hgFfLtAvWrb38e2XT8BvM/Aldbyl2vA3Cfp1ZYWPAL6toGL65Ym7wGXO8DQky4ZUkPy0hRyOeD9jL4pAwzeAj1rTm/NfZw+ACnqavkGODgExvKUve7y7q723v490+zvBwoScuOH/I4/AAANdmlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iWE1QIENvcmUgNC40LjAtRXhpdjIiPgogPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4KICA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIgogICAgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iCiAgICB4bWxuczpzdEV2dD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL3NUeXBlL1Jlc291cmNlRXZlbnQjIgogICAgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIgogICAgeG1sbnM6R0lNUD0iaHR0cDovL3d3dy5naW1wLm9yZy94bXAvIgogICAgeG1sbnM6dGlmZj0iaHR0cDovL25zLmFkb2JlLmNvbS90aWZmLzEuMC8iCiAgICB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iCiAgIHhtcE1NOkRvY3VtZW50SUQ9ImdpbXA6ZG9jaWQ6Z2ltcDo1MDM5YmUzNC03NjU4LTRhMzUtOGM4OS00ZTZiOGYzNTJiMTgiCiAgIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6ZTdmNDg1NjQtMWUwOS00NDFiLThhYzgtMjMyZDAyYmJjNDY1IgogICB4bXBNTTpPcmlnaW5hbERvY3VtZW50SUQ9InhtcC5kaWQ6YjUxYjMxZTItMTc3MS00MjI2LWIxZDgtZjVmMTdhM2VmMjM4IgogICBkYzpGb3JtYXQ9ImltYWdlL3BuZyIKICAgR0lNUDpBUEk9IjIuMCIKICAgR0lNUDpQbGF0Zm9ybT0iV2luZG93cyIKICAgR0lNUDpUaW1lU3RhbXA9IjE3NTgwNjMwMjI4MDAyNDciCiAgIEdJTVA6VmVyc2lvbj0iMi4xMC4zOCIKICAgdGlmZjpPcmllbnRhdGlvbj0iMSIKICAgeG1wOkNyZWF0b3JUb29sPSJHSU1QIDIuMTAiCiAgIHhtcDpNZXRhZGF0YURhdGU9IjIwMjU6MDk6MTZUMjM6NDk6NTMrMDE6MDAiCiAgIHhtcDpNb2RpZnlEYXRlPSIyMDI1OjA5OjE2VDIzOjQ5OjUzKzAxOjAwIj4KICAgPHhtcE1NOkhpc3Rvcnk+CiAgICA8cmRmOlNlcT4KICAgICA8cmRmOmxpCiAgICAgIHN0RXZ0OmFjdGlvbj0ic2F2ZWQiCiAgICAgIHN0RXZ0OmNoYW5nZWQ9Ii8iCiAgICAgIHN0RXZ0Omluc3RhbmNlSUQ9InhtcC5paWQ6OWE3YjlmMzAtYTI0ZS00OTI5LThmMzItNDljNWY0MWY5ODMyIgogICAgICBzdEV2dDpzb2Z0d2FyZUFnZW50PSJHaW1wIDIuMTAgKFdpbmRvd3MpIgogICAgICBzdEV2dDp3aGVuPSIyMDI1LTA5LTE2VDIzOjUwOjIyIi8+CiAgICA8L3JkZjpTZXE+CiAgIDwveG1wTU06SGlzdG9yeT4KICA8L3JkZjpEZXNjcmlwdGlvbj4KIDwvcmRmOlJERj4KPC94OnhtcG1ldGE+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAKPD94cGFja2V0IGVuZD0idyI/Pkh7tOwAAAAGYktHRACqAKoAqiE4rggAAAAJcEhZcwAACxMAAAsTAQCanBgAAAAHdElNRQfpCRAWMhahmevmAAAQrklEQVR42u1d7Y4sKQjtrtT7v3Ltn52bmppSAUW+DslmkrvTPYpwOCDq97qu6wOBCOX7/X6FH4XdQcRyQAUQCATABYFAIAAuCAQC+S1n5sm1yi/Psp68TNMXlA9rSmvdn3amZR9a9gzgMjKktwW9/9sqQ/r5zu/3C/AqLD928GYD939bBTQ/33ldV3rwQqqoEP2u6+qCJQSiwY6+328XLMG4kkbE1ZEPAqFkAKuZfgUB49qcIkAguwARjKsQXZ8FG6SGEAkzn7WbakESjAsCgYBxRY14EIgFw4cEBC6NVgRPhqRpoF50Vz1F8xg4Ne3Bi+5OL2BhVdDe1RSoCYboF5M7tVVBe1cTtCYYWvaLHdbOd+952s1uNMZBBeIVxVgv0S8q01qhM4nNaIyDCsQrNp88sP3TiyFZsoco28hv46vQJZ1Vj1HaZrz4qTnjajGebNF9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' />",
-       //   "options": [
-       //     {
-       //       "label": "White Background",
-       //       "value": 1
-       //     },
-       //     {
-       //       "label": "Black Background",
-       //       "value": 2
-       //     },
-       //   ]
-       // },
-      //  {
-      //    "type": "toggle",
-      //   "label": "Shadow on",
-      //   "messageKey": "BWShadowOn",
-      //   "defaultValue": true
-      // }
-    ]
-  },
-  // {
-  //   "type": "text",
-  //   "capabilities": [ "COLOR" ],
-  //    "defaultValue": "<img src='data:image/png;base64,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' />"
-  //  },
-  {
-    "type": "submit",
-    "defaultValue": "Save"
+var THEMES = require('./themes');
+
+// A theme menu's options, from themes.js. kind "load": for "Load colours from a preset"
+function themeOptions(set, kind) {
+  var list = THEMES[set].map(function(t) { return { "label": t.name, "value": t.id }; });
+  if (kind === 'load') {
+    return [{ "label": "Choose a preset...", "value": "" }].concat(list, [{ "label": "My previous custom colours", "value": "mine" }]);
   }
-]
+  return list.concat([{ "label": "Custom colours", "value": "cu" }]);
+}
+
+function item(basic, more) {
+  Object.keys(more || {}).forEach(function(k) { basic[k] = more[k]; });
+  return basic;
+}
+function toggle(key, label, on, more) {
+  return item({ "type": "toggle", "messageKey": key, "label": label, "defaultValue": on }, more);
+}
+// watches: "COLOR" or "BW"; left out, both
+function colour(key, label, value, watches, more) {
+  return item(item({ "type": "color", "messageKey": key, "label": label, "defaultValue": value, "sunlight": watches !== "BW" },
+                   watches ? { "capabilities": [watches] } : {}), more);
+}
+
+// The patterns, for the dial or the bezel (background_styles.json has their default colours)
+var PATTERNS = [
+  { "label": "Rose", "value": "2" },
+  { "label": "Sunburst", "value": "3" },
+  { "label": "Hammered", "value": "4" },
+  { "label": "Fumé", "value": "6" },
+  { "label": "Enamel", "value": "7" },
+  { "label": "Textured", "value": "9" }
+];
+
+// A pattern's four colours (which show, and what they're called, depends on the pattern: modifications.js),
+// a button to reset them, and, hidden and phone only, the colours last used with each pattern
+function patternColours(key, label, resetId, resetLabel) {
+  return [1, 2, 3, 4].map(function(n) { return colour(key + n, label + " " + n, "FFFFFF", "COLOR"); }).concat([
+    { "type": "button", "id": resetId, "defaultValue": resetLabel },
+    { "type": "input", "messageKey": key + "Memory", "label": "", "defaultValue": "" }
+  ]);
+}
+
+var DATE_FORMATS = [   // (DATE_... in Titanium.h; as Monologue's)
+  { "label": "DDD D (WED 9)", "value": "0" },
+  { "label": "MMM D (SEP 9)", "value": "1" },
+  { "label": "D MMM (9 SEP)", "value": "2" },
+  { "label": "D (9), one digit day", "value": "3" },
+  { "label": "DD (09), two digit day", "value": "4" },
+  { "label": "Week number (WK 40)", "value": "5" },
+  { "label": "DDD (WED), weekday only", "value": "6" },
+  { "label": "MMM (SEP), month only", "value": "7" }
+];
+
+// In % of the usual size. Text is only made as big as there's room for, on the watch and in the preview
+function size(key, label, more) {
+  return item({ "type": "slider", "messageKey": key, "label": label, "defaultValue": 100, "min": 60, "max": 200, "step": 5 }, more);
+}
+
+// What one of the two lines above the hands can show (LINE_... in Titanium.h)
+function options(names) { return names.map(function(n) { return { "label": n[0], "value": String(n[1]) }; }); }
+var SHOWS = [["Empty", 0], ["Battery", 1], ["Custom text", 2], ["Date", 8]];
+var ZONE = [["Another time zone", 20]];
+var SHOWS_MORE = [   // (Pebble and Pebble Steel haven't the memory for these, or count steps)
+  ["Steps", 19], ["Weather now", 10], ["Current weather icon", 11], ["Current temperature", 12],
+  ["Today's forecast icon", 13], ["Today's high and low", 14], ["Today's forecast with high and low", 15],
+  ["Next sunrise or sunset", 16], ["Sunrise and sunset", 17], ["Moon", 18]
+];
+var APP = [1, 2, 3, 4, 5].map(function(n) { return ["Pebble app complication " + n, n + 2]; });
+
+// A line's settings. modifications.js shows the ones that go with what it shows
+function line(name, label, value) {
+  var what = function(shows, capability) {
+    return { "type": "select", "messageKey": name + "Line", "label": label, "defaultValue": value, "capabilities": [capability], "options": options(shows) };
+  };
+  return [
+    what(SHOWS.concat(SHOWS_MORE.slice(0, 1), ZONE, SHOWS_MORE.slice(1), APP), "NOT_PLATFORM_APLITE"),
+    what(SHOWS.concat(ZONE, APP), "PLATFORM_APLITE"),
+    { "type": "select", "messageKey": name + "DateFormat", "label": label + " date format", "defaultValue": "0", "options": DATE_FORMATS },
+    // (a search box: initTimeZone in modifications.js)
+    { "type": "input", "messageKey": name + "TimeZone", "label": label + " time zone", "defaultValue": "UTC",
+      "description": "Start typing a city, region or country, then pick from the list" },
+    { "type": "input", "messageKey": name + "ZoneLabel", "label": label + " time zone label", "defaultValue": "",
+      "description": "Up to 6 letters before the time, such as NYC. Leave it empty for just the time", "attributes": { "maxlength": 6 } },
+    toggle(name + "AmPm", label + " AM/PM after times", false, { "description": "On a 12-hour clock" }),
+    size(name + "Size", label + " size (%)", name === "Top" ? { "max": 250, "description": "It moves the lines below it down, and stops growing when there's no more room" } : {})
+  ];
+}
+
+// Sleep mode (SLEEP_... in utils/sleep_mode.h). Pebble and Pebble Steel can't tell when anyone's asleep
+var SLEEP = [["Off", 0], ["When asleep", 1], ["During Quiet Time", 2], ["At set hours", 3]];
+var HOURS = [];
+for (var h = 0; h < 24; h++) { HOURS.push([(h < 10 ? '0' : '') + h + ':00', h]); }
+function sleepMenu(choices, capability) {
+  return { "type": "select", "messageKey": "SleepMode", "label": "Sleep mode", "defaultValue": "0", "capabilities": [capability], "options": options(choices),
+           "description": "Stops the second hand, and weather, steps and other updates, until it's over. The time and date carry on, and a shake doesn't wake it" };
+}
+
+// The headings decide which tab each group goes in: TABS in modifications.js
+module.exports = [
+  { "type": "heading", "defaultValue": "Titanium" },
+  { "type": "text", "defaultValue": "<p>by astosia</p>" },
+  {
+    "type": "select",
+    "messageKey": "PreviewPlatformOverride",
+    "label": "Preview watch model<br>(if preview looks wrong)",
+    "defaultValue": "auto",
+    "options": [
+      { "label": "Auto-detect", "value": "auto" },
+      { "label": "Pebble / Steel", "value": "aplite" },
+      { "label": "Time / Time Steel", "value": "basalt" },
+      { "label": "Time Round", "value": "chalk" },
+      { "label": "P2 HR/SE", "value": "diorite" },
+      { "label": "Time 2", "value": "emery" },
+      { "label": "P2 Duo", "value": "flint" },
+      { "label": "Round 2", "value": "gabbro" }
+    ]
+  },
+  {
+    "type": "section",
+    "items": [
+      { "type": "text", "id": "WATCH_PREVIEW", "defaultValue": "" },
+      { "type": "heading", "defaultValue": "Features" },
+      toggle("DialShape", "Rectangular dial", false, { "capabilities": ["RECT"] })
+    ]
+  },
+  {
+    "type": "section",
+    "items": [
+      { "type": "heading", "defaultValue": "Text" }
+    ].concat(line("Top", "Top line", "1"), [
+      toggle("EnableBatteryLine", "Battery line between them", true)
+    ], line("Second", "Second line", "2"), [
+      { "type": "input", "messageKey": "LogoText", "label": "Custom text", "defaultValue": "TITANIUM",
+        "description": "Up to 17 letters (accents too), numbers and symbols. Long text is made smaller to fit. Leave it empty for TITANIUM",
+        "attributes": { "placeholder": "TITANIUM", "maxlength": 17 } },
+      { "type": "select", "messageKey": "StepSeparator", "label": "Steps thousands separator", "defaultValue": "0",
+        "options": options([["Automatic (from the date language)", 0], ["Comma (8,432)", 1], ["Dot (8.432)", 2], ["None (8432)", 3]]) },
+      { "type": "text", "id": "APP_HELP",
+        "defaultValue": "Pebble app complications 1 to 5 are the ones you've listed in the Pebble app, under Plugins > Complications, in the same order. They need Pebble app 2.0 or later." },
+      // Shown while a line has the weather, sun or moon
+      { "type": "heading", "id": "WEATHER_HEADING", "defaultValue": "Weather" },
+      toggle("WeatherUnit", "Temperature in °C (off) or °F (on)", false),
+      // (a search box: initPlaceSearch in modifications.js)
+      { "type": "input", "messageKey": "LocationQuery", "label": "Location", "defaultValue": "",
+        "description": "Start typing a town, city or postcode, then pick from the list. Leave blank to use your phone's location. Places are from © OpenStreetMap.",
+        "attributes": { "placeholder": "Phone's location" } },
+      { "type": "input", "messageKey": "Lat", "label": "", "defaultValue": "" },    // (hidden: the place picked)
+      { "type": "input", "messageKey": "Long", "label": "", "defaultValue": "" },
+      { "type": "select", "messageKey": "WeatherProv", "label": "Weather provider", "defaultValue": "ds",
+        "options": options([["Open-Meteo", "ds"], ["OpenWeatherMap (One Call 3.0)", "owm"], ["OpenWeatherMap (One Call 4.0)", "owm4"]]) },
+      { "type": "input", "messageKey": "APIKEY_User", "label": "OpenWeatherMap API key", "defaultValue": "",
+        "description": "OpenWeatherMap needs a key of your own, and a One Call subscription on your account",
+        "attributes": { "placeholder": "Paste your key here" } },
+      { "type": "slider", "messageKey": "UpSlider", "label": "Minutes between weather updates", "defaultValue": 30, "min": 15, "max": 120, "step": 15 },
+      toggle("RefreshWeatherOnLaunch", "Refresh weather on launch", false,
+             { "description": "Each time the watchface opens. Off: only when the last reading is older than the time above" }),
+      toggle("ShakeToRefreshWeather", "Double shake to refresh weather", false,
+             { "description": "Shake twice within 2 seconds (at most once a minute)" })
+    ])
+  },
+  {
+    "type": "section",
+    "items": [
+      { "type": "heading", "defaultValue": "Date" },
+      toggle("EnableDate", "Date window visible", true),
+      { "type": "select", "messageKey": "DatePosition", "label": "Date position", "defaultValue": "0",
+        "description": "It moves while the hands are in the way. The preview's time is one when it's in its usual place",
+        "options": [ { "label": "Right", "value": "0" }, { "label": "Left", "value": "1" }, { "label": "Bottom", "value": "2" } ] },
+      { "type": "select", "messageKey": "DateFormat", "label": "Date format", "defaultValue": "0",
+        "options": DATE_FORMATS },
+      size("DateSize", "Date size (%)", { "description": "Longer dates only grow as far as there's room, so there's more to gain at the bottom, or with a shorter format" }),
+      toggle("ShortSideDate", "Only the day at the sides", false, { "description": "The window has the full date at the bottom, and only the number on the left or right" }),
+      { "type": "select", "messageKey": "DateLanguage", "label": "Date language", "defaultValue": "auto",
+        "options": [
+          { "label": "Automatic (match watch)", "value": "auto" },
+          { "label": "English", "value": "en_EN" },
+          { "label": "Español", "value": "es_ES" },
+          { "label": "Français", "value": "fr_FR" },
+          { "label": "Deutsch", "value": "de_DE" },
+          { "label": "Italiano", "value": "it_IT" },
+          { "label": "Português", "value": "pt_PT" },
+          { "label": "Svenska", "value": "sv_SE" },
+          { "label": "Dansk", "value": "da_DK" },
+          { "label": "Norsk", "value": "no_NO" },
+          { "label": "Suomi", "value": "fi_FI" },
+          { "label": "Nederlands", "value": "nl_NL" }
+        ] }
+    ]
+  },
+  {
+    "type": "section",
+    "items": [
+      { "type": "heading", "defaultValue": "Second Hand" },
+      // (the same choices as Offset's)
+      { "type": "select", "messageKey": "SecondsMode", "label": "Show second hand", "defaultValue": "2",
+        "options": [ { "label": "Always", "value": "0" }, { "label": "Never", "value": "1" }, { "label": "When shaken", "value": "2" } ] },
+      { "type": "slider", "messageKey": "SecondsDuration", "label": "Seconds to show it for", "defaultValue": 15, "min": 15, "max": 120, "step": 15 },
+      toggle("SecondsSticky", "Stay on the dial afterwards", false, { "description": "Once its time is up the hand stops, and waits for the next shake" }),
+      { "type": "select", "messageKey": "SecondsRest", "label": "Resting position", "defaultValue": "0", "description": "It goes there at the next minute",
+        "options": [ { "label": "At 6", "value": "0" }, { "label": "At 12", "value": "1" }, { "label": "Where it stopped", "value": "2" } ] },
+      { "type": "slider", "messageKey": "SecondHandWidth", "label": "Thickness (%)", "defaultValue": 100, "min": 50, "max": 200, "step": 50 }
+    ]
+  },
+  {
+    "type": "section",
+    "items": [
+      { "type": "heading", "defaultValue": "All the Hands" },
+      toggle("ShakeAside", "Shake to move hands aside", false,
+             { "description": "They point away from the date for a moment, so that you can read the text and date under them" }),
+      { "type": "slider", "messageKey": "AsideSeconds", "label": "Seconds to move them for", "defaultValue": 5, "min": 2, "max": 20, "step": 1 }
+    ]
+  },
+  {
+    "type": "section",
+    "items": [
+      { "type": "heading", "defaultValue": "Sleep" },
+      sleepMenu(SLEEP, "NOT_PLATFORM_APLITE"),
+      sleepMenu([SLEEP[0], SLEEP[2], SLEEP[3]], "PLATFORM_APLITE"),
+      { "type": "text", "id": "SLEEP_HELP",
+        "defaultValue": "This needs Pebble Health turned on. The watch takes about an hour to be sure that you're asleep, and about 15 minutes to be sure that you're up." },
+      { "type": "select", "messageKey": "SleepStart", "label": "From", "defaultValue": "23", "options": options(HOURS) },
+      { "type": "select", "messageKey": "SleepEnd", "label": "Until", "defaultValue": "7", "options": options(HOURS) },
+      toggle("SleepHide", "Hide battery, weather and other readings", false,
+             { "description": "Leaves only the date and your custom text beside the hands. Off: the last readings stay, and stop changing" })
+    ]
+  },
+  {
+    "type": "section",
+    "capabilities": ["COLOR"],
+    "items": [
+      { "type": "heading", "defaultValue": "Background" },
+      { "type": "select", "messageKey": "BackgroundStyle", "label": "Dial", "defaultValue": "0",
+        "description": "The battery, logo and icons turn white or black to be read on it, unless Colour Theme is Custom colours",
+        "options": [
+          { "label": "Theme colour", "value": "0" },
+          { "label": "Own flat colour", "value": "1" }
+        ].concat(PATTERNS) }
+    ].concat(patternColours("PicColor", "Dial colour", "PIC_COLOURS_RESET", "Reset dial colours"), [
+      { "type": "select", "messageKey": "BezelStyle", "label": "Bezel", "defaultValue": "0",
+        "description": "The ticks, 12 and 6 turn white or black if they couldn't be read on it, unless Colour Theme is Custom colours",
+        "options": [
+          { "label": "Theme colour", "value": "0" },
+          { "label": "Own flat colour", "value": "100" },   // (BEZEL_OWN_COLOUR: 2 up are patterns)
+          { "label": "Same pattern as dial", "value": "1" }
+        ].concat(PATTERNS) }
+    ], patternColours("BezelPicColor", "Bezel colour", "BEZEL_COLOURS_RESET", "Reset bezel colours"))
+  },
+  {
+    "type": "section",
+    "capabilities": ["BW"],
+    "items": [
+      { "type": "heading", "defaultValue": "Background" },
+      { "type": "select", "messageKey": "BWDialColour", "label": "Dial colour", "defaultValue": "0",
+        "options": [
+          { "label": "Theme colour", "value": "0" },
+          { "label": "Black", "value": "1" },
+          { "label": "White", "value": "2" }
+        ] },
+      { "type": "select", "messageKey": "BWBezelColour", "label": "Bezel colour", "defaultValue": "0",
+        "options": [
+          { "label": "Theme colour", "value": "0" },
+          { "label": "Black", "value": "1" },
+          { "label": "White", "value": "2" }
+        ] }
+    ]
+  },
+  {
+    "type": "section",
+    "items": [
+      { "type": "heading", "defaultValue": "Colours" },
+      { "type": "select", "messageKey": "ThemeSelect", "label": "Colour Theme", "defaultValue": "wh",
+        "capabilities": ["COLOR"], "options": themeOptions("colour") },
+      { "type": "select", "messageKey": "BWThemeSelect", "label": "Colour Theme", "defaultValue": "wh",
+        "capabilities": ["BW"], "options": themeOptions("bw") },
+      toggle("ShadowOn", "Shadow on", true, { "capabilities": ["COLOR"] }),
+      toggle("BWShadowOn", "Shadow on", true, { "capabilities": ["BW"] }),
+      { "type": "slider", "messageKey": "ShadowOffset", "label": "Shadow size (%)", "defaultValue": 100, "min": 50, "max": 150, "step": 5 },
+      { "type": "select", "messageKey": "DateWindowStyle", "label": "Date window colours", "defaultValue": "0",
+        "options": [ { "label": "Match the bezel", "value": "0" }, { "label": "Custom", "value": "1" } ] },
+      colour("CustomDateWindow", "Date window background", "000000"),
+      colour("CustomDateShadow", "Date window shadow", "555555", null, { "allowGray": true }),
+      colour("CustomDateText", "Date text", "FFFFFF"),
+      // Custom colours: they only show with "Custom colours" picked, and start as the White theme's
+      { "type": "heading", "id": "CUSTOM_COLOURS_HEADING", "defaultValue": "Custom Colours" },
+      { "type": "select", "id": "LOAD_PRESET", "label": "Load colours from a preset (then change them here)",
+        "defaultValue": "", "capabilities": ["COLOR"], "options": themeOptions("colour", "load") },
+      { "type": "select", "id": "BW_LOAD_PRESET", "label": "Load colours from a preset (then change them here)",
+        "defaultValue": "", "capabilities": ["BW"], "options": themeOptions("bw", "load") },
+      colour("BackgroundColor1", "Background & Bezel", "FFFFFF", "COLOR"),
+      colour("BackgroundColor2", "Shadow", "AAAAAA", "COLOR"),
+      colour("TextColor2", "Tickmark Border", "000000", "COLOR"),
+      colour("TextColor3", "6 & 12 Digits Border", "000000", "COLOR"),
+      colour("HoursHandColor", "Hours Hand Fill", "FFFFFF", "COLOR"),
+      colour("HoursHandBorderColor", "Hours Hand Border", "000000", "COLOR"),
+      colour("MinutesHandColor", "Minutes Hand Fill", "FFFFFF", "COLOR"),
+      colour("MinutesHandBorderColor", "Minutes Hand Border", "000000", "COLOR"),
+      colour("SecondsHandColor", "Second Hand", "FF5500", "COLOR"),
+      colour("HandsCentreColor", "Centre of the Hands", "FFFFFF", "COLOR"),
+      colour("DateColor", "Top Complications", "000000", "COLOR"),
+      colour("BatteryLineColor", "Battery Line", "FF5500", "COLOR"),
+      colour("BTQTColor", "Bluetooth & Quiet Time Icons", "000000", "COLOR"),
+      colour("BWBackgroundColor1", "Background & Bezel", "FFFFFF", "BW", { "allowGray": true }),
+      colour("BWBackgroundColor2", "Shadow", "AAAAAA", "BW", { "allowGray": true }),
+      colour("BWTextColor3", "Tickmarks & Digits", "000000", "BW"),
+      colour("BWTextColor1", "Hands Fill", "FFFFFF", "BW"),
+      colour("BWTextColor2", "Hands Border & Battery Line", "000000", "BW"),
+      colour("BWHandsCentreColor", "Centre of the Hands", "FFFFFF", "BW"),
+      colour("BWDateColor", "Top Complications", "000000", "BW"),
+      colour("BWBTQTColor", "Bluetooth & Quiet Time Icons", "000000", "BW"),
+      // (hidden, phone only: what "My previous custom colours" brings back)
+      { "type": "input", "messageKey": "CustomColourMemory", "label": "", "defaultValue": "" }
+    ]
+  },
+  {
+    "type": "section",
+    "items": [
+      { "type": "heading", "defaultValue": "Bluetooth & Quiet Time" },
+      { "type": "select", "messageKey": "VibeMode", "label": "Vibrate when the phone disconnects", "defaultValue": "0",
+        "options": [
+          { "label": "Respects Quiet Time", "value": "0" },
+          { "label": "Always", "value": "1" },
+          { "label": "Never", "value": "2" }
+        ] },
+      toggle("ReconnectBuzz", "Buzz when the phone reconnects", true,
+             { "description": "A short buzz when it comes back after being away for 10 seconds or more (follows the vibration setting above)" }),
+      toggle("ShowBTQTIcons", "Bluetooth & Quiet Time icons visible", true),
+      size("IconSize", "Icon size (%)", { "description": "They grow as far as there's room, so less with the date at the bottom" })
+    ]
+  },
+  { "type": "submit", "defaultValue": "Save" }
+];

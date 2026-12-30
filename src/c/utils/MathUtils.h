@@ -1,9 +1,13 @@
 #pragma once
 #include <pebble.h>
 
-uint32_t two_point_distance(uint32_t x1, uint32_t y1, uint32_t x2, uint32_t y2);
+// Quick integer square root (rounded down)
 uint32_t isqrt(uint32_t n);
-GPoint polar_to_point(int angle, int distance);
-GPoint add_points(GPoint a, GPoint b);
-GPoint polar_to_point_offset(GPoint offset, int angle, int distance);
-double slope_from_two_points(GPoint a, GPoint b);
+
+// The point `distance` from `centre` at `angle` degrees (0 is 3 o'clock, clockwise)
+GPoint polar_to_point_offset(GPoint centre, int angle, int distance);
+
+// Where the line from the middle of a w x h screen at `angle` degrees meets a rounded rectangle that's
+// `inset_16ths` (16ths of a pixel) inside the screen's edge. `corner` is the corner radius, in pixels, of
+// the one at the edge: ones further in have smaller corners, so they all stay the same distance apart.
+GPoint rounded_rect_point(int w, int h, int angle, int inset_16ths, int corner);

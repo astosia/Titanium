@@ -1,7 +1,7 @@
 {
   "name": "Titanium",
   "author": "astosia",
-  "version": "2.5.0",
+  "version": "3.0.1",
   "keywords": [
     "pebble",
     "watchface",
@@ -9,18 +9,21 @@
     "color",
     "colorful",
     "shadow",
-    "analog"
+    "analog",
+    "59daebe7-5e44-4e1c-a637-30c270509e0cprod",
+    "bfe9f39a-b360-42ec-98c7-de2795633b98test"
   ],
   "private": true,
   "dependencies": {
-    "@rebble/clay": "^1.0.6",
-    "pebble-fctx": "^1.6.5",
-    "pebble-fctx-compiler": "^1.2.2"
+    "@rebble/clay": "^1.0.8",
+    "pebble-fctx-compiler": "^1.2.2",
+    "pebble-utf8": "^1.0.4"
   },
   "pebble": {
     "displayName": "Titanium",
     "uuid": "59daebe7-5e44-4e1c-a637-30c270509e0c",
     "sdkVersion": "3",
+    "manifestVersion": 2,
     "enableMultiJS": true,
     "targetPlatforms": [
       "aplite",
@@ -35,42 +38,123 @@
       "watchface": true
     },
     "capabilities": [
-      "configurable"
+      "configurable",
+      "location",
+      "health"
     ],
     "messageKeys": [
-      "EnableSecondsHand",
-      "SecondsVisibleTime",
+      "DialShape",
       "EnableDate",
-      "EnableBattery",
+      "DateFormat",
+      "DateLanguage",
+      "TopLine",
+      "TopDateFormat",
+      "SecondDateFormat",
+      "TopSize",
+      "SecondSize",
+      "DateSize",
+      "SecondLine",
+      "TopTimeZone",
+      "SecondTimeZone",
+      "TopZoneLabel",
+      "SecondZoneLabel",
+      "TopZoneOffset",
+      "SecondZoneOffset",
+      "TopAmPm",
+      "SecondAmPm",
+      "StepSeparator",
+      "SecondHandWidth",
+      "WeatherRefreshing",
+      "WeatherTemp",
+      "WeatherHighLow",
+      "WeatherIcon",
+      "WeatherForecastIcon",
+      "Sunrise",
+      "Sunset",
+      "MoonPhase",
+      "WeatherProv",
+      "WeatherUnit",
+      "LocationQuery",
+      "Lat",
+      "Long",
+      "APIKEY_User",
+      "UpSlider",
+      "RefreshWeatherOnLaunch",
+      "ShakeToRefreshWeather",
+      "DatePosition",
+      "ShortSideDate",
+      "ShadowOffset",
       "EnableBatteryLine",
-      "EnableLogo",
       "LogoText",
+      "SecondsMode",
+      "SecondsDuration",
+      "SecondsSticky",
+      "SecondsRest",
+      "ShakeAside",
+      "AsideSeconds",
+      "SleepMode",
+      "SleepStart",
+      "SleepEnd",
+      "SleepHide",
+      "IconSize",
+      "Asleep",
+      "BackgroundStyle",
+      "BezelStyle",
+      "BWDialColour",
+      "BWBezelColour",
+      "PicColor1",
+      "PicColor2",
+      "PicColor3",
+      "PicColor4",
+      "PicColorMemory",
+      "BezelPicColor1",
+      "BezelPicColor2",
+      "BezelPicColor3",
+      "BezelPicColor4",
+      "BezelPicColorMemory",
+      "ThemeSelect",
+      "ShadowOn",
       "BackgroundColor1",
       "BackgroundColor2",
-      "TextColor1",
       "TextColor2",
       "TextColor3",
+      "MarkFillColor",
       "DateColor",
-      "BTQTColor",
-      "ShadowOn",
       "HoursHandColor",
       "HoursHandBorderColor",
       "MinutesHandColor",
       "MinutesHandBorderColor",
       "SecondsHandColor",
+      "HandsCentreColor",
       "BatteryLineColor",
+      "BTQTColor",
+      "BWThemeSelect",
+      "BWShadowOn",
       "BWBackgroundColor1",
       "BWBackgroundColor2",
       "BWTextColor1",
       "BWTextColor2",
+      "BWHandsCentreColor",
       "BWTextColor3",
       "BWDateColor",
       "BWBTQTColor",
-      "BWThemeSelect",
-      "ThemeSelect",
-      "BWShadowOn",
-      "Font",
-      "VibeOn"
+      "DateWindowStyle",
+      "CustomDateWindow",
+      "CustomDateText",
+      "CustomDateShadow",
+      "DateWindowColor",
+      "DateTextColor",
+      "DateWindowShadowColor",
+      "CustomColourMemory",
+      "VibeMode",
+      "ReconnectBuzz",
+      "ShowBTQTIcons",
+      "PreviewPlatformOverride",
+      "AppText1",
+      "AppText2",
+      "AppText3",
+      "AppText4",
+      "AppText5"
     ],
     "resources": {
       "media": [
@@ -82,7 +166,8 @@
             "diorite",
             "flint"
           ],
-          "type": "font"
+          "type": "font",
+          "characterRegex": "[ -)+-;?A-Z_a-z|£°À-ÖØ-öø-ćĊ-ěĞ-ģĦħĪīĮ-ıĶķĹ-ľŁ-ňŊ-ōŐ-śŞ-šŤ-ūŮ-ž]"
         },
         {
           "file": "fonts/Conthrax-SemiBold.otf",
@@ -92,11 +177,101 @@
             "diorite",
             "flint"
           ],
-          "type": "font"
+          "type": "font",
+          "characterRegex": "[ -)+-;?A-Z_a-z|£°À-ÖØ-öø-ćĊ-ěĞ-ģĦħĪīĮ-ıĶķĹ-ľŁ-ňŊ-ōŐ-śŞ-šŤ-ūŮ-ž]"
         },
         {
           "file": "fonts/Conthrax-SemiBold.otf",
           "name": "FONT_DATE_10",
+          "targetPlatforms": [
+            "aplite",
+            "diorite",
+            "flint"
+          ],
+          "type": "font",
+          "characterRegex": "[ -)+-;?A-Z_a-z|£°À-ÖØ-öø-ćĊ-ěĞ-ģĦħĪīĮ-ıĶķĹ-ľŁ-ňŊ-ōŐ-śŞ-šŤ-ūŮ-ž]"
+        },
+        {
+          "file": "fonts/Conthrax-SemiBold.otf",
+          "name": "FONT_DATE_12",
+          "targetPlatforms": [
+            "aplite",
+            "diorite",
+            "flint"
+          ],
+          "type": "font",
+          "characterRegex": "[ -)+-;?A-Z_a-z|£°À-ÖØ-öø-ćĊ-ěĞ-ģĦħĪīĮ-ıĶķĹ-ľŁ-ňŊ-ōŐ-śŞ-šŤ-ūŮ-ž]"
+        },
+        {
+          "file": "fonts/Conthrax-SemiBold.otf",
+          "name": "FONT_DATE_14",
+          "targetPlatforms": [
+            "aplite",
+            "diorite",
+            "flint"
+          ],
+          "type": "font",
+          "characterRegex": "[ -)+-;?A-Z_a-z|£°À-ÖØ-öø-ćĊ-ěĞ-ģĦħĪīĮ-ıĶķĹ-ľŁ-ňŊ-ōŐ-śŞ-šŤ-ūŮ-ž]"
+        },
+        {
+          "file": "fonts/Conthrax-SemiBold.otf",
+          "name": "FONT_DATE_16",
+          "targetPlatforms": [
+            "aplite",
+            "diorite",
+            "flint"
+          ],
+          "type": "font",
+          "characterRegex": "[ -)+-;?A-Z_a-z|£°À-ÖØ-öø-ćĊ-ěĞ-ģĦħĪīĮ-ıĶķĹ-ľŁ-ňŊ-ōŐ-śŞ-šŤ-ūŮ-ž]"
+        },
+        {
+          "file": "fonts/Conthrax-SemiBold.otf",
+          "name": "FONT_DATE_20",
+          "targetPlatforms": [
+            "aplite",
+            "diorite",
+            "flint"
+          ],
+          "type": "font",
+          "characterRegex": "[ -)+-;?A-Z_a-z|£°À-ÖØ-öø-ćĊ-ěĞ-ģĦħĪīĮ-ıĶķĹ-ľŁ-ňŊ-ōŐ-śŞ-šŤ-ūŮ-ž]"
+        },
+        {
+          "file": "fonts/Conthrax-SemiBold.otf",
+          "name": "FONT_DATE_24",
+          "targetPlatforms": [
+            "aplite",
+            "diorite",
+            "flint"
+          ],
+          "type": "font",
+          "characterRegex": "[ -)+-;?A-Z_a-z|£°À-ÖØ-öø-ćĊ-ěĞ-ģĦħĪīĮ-ıĶķĹ-ľŁ-ňŊ-ōŐ-śŞ-šŤ-ūŮ-ž]"
+        },
+        {
+          "file": "fonts/dripicons-v2.ttf",
+          "characterRegex": "[z]",
+          "name": "FONT_DRIPICONS_10",
+          "targetPlatforms": [
+            "aplite",
+            "diorite",
+            "flint"
+          ],
+          "type": "font"
+        },
+        {
+          "file": "fonts/dripicons-v2.ttf",
+          "characterRegex": "[z]",
+          "name": "FONT_DRIPICONS_12",
+          "targetPlatforms": [
+            "aplite",
+            "diorite",
+            "flint"
+          ],
+          "type": "font"
+        },
+        {
+          "file": "fonts/dripicons-v2.ttf",
+          "characterRegex": "[z]",
+          "name": "FONT_DRIPICONS_14",
           "targetPlatforms": [
             "aplite",
             "diorite",
@@ -108,8 +283,67 @@
           "file": "fonts/dripicons-v2.ttf",
           "characterRegex": "[z]",
           "name": "FONT_DRIPICONS_16",
-          "targetPlatforms": null,
+          "targetPlatforms": [
+            "aplite",
+            "diorite",
+            "flint"
+          ],
           "type": "font"
+        },
+        {
+          "file": "fonts/dripicons-v2.ttf",
+          "characterRegex": "[z]",
+          "name": "FONT_DRIPICONS_20",
+          "targetPlatforms": [
+            "aplite",
+            "diorite",
+            "flint"
+          ],
+          "type": "font"
+        },
+        {
+          "file": "fonts/dripicons-v2.ttf",
+          "characterRegex": "[z]",
+          "name": "FONT_DRIPICONS_24",
+          "targetPlatforms": [
+            "aplite",
+            "diorite",
+            "flint"
+          ],
+          "type": "font"
+        },
+        {
+          "file": "fonts/dripicons-v2.ttf",
+          "characterRegex": "[z]",
+          "name": "FONT_DRIPICONS_28",
+          "targetPlatforms": [
+            "aplite",
+            "diorite",
+            "flint"
+          ],
+          "type": "font"
+        },
+        {
+          "file": "fonts/dripicons-v2.ttf",
+          "characterRegex": "[z]",
+          "name": "FONT_DRIPICONS_32",
+          "targetPlatforms": [
+            "aplite",
+            "diorite",
+            "flint"
+          ],
+          "type": "font"
+        },
+        {
+          "file": "data/Icons.ffont",
+          "name": "FONT_ICONS_FCTX",
+          "targetPlatforms": [
+            "basalt",
+            "chalk",
+            "emery",
+            "gabbro"
+          ],
+          "type": "raw"
         },
         {
           "file": "data/TeknikalerOutline.ffont",
@@ -118,12 +352,310 @@
           "type": "raw"
         },
         {
-          "file": "data/Conthrax-SemiBold2.ffont",
+          "file": "data/TeknikalerFill.ffont",
+          "name": "FONT_DIGITS_FILL_FCTX",
+          "targetPlatforms": [
+            "basalt",
+            "chalk",
+            "emery",
+            "gabbro"
+          ],
+          "type": "raw"
+        },
+        {
+          "file": "data/Conthrax.font",
           "name": "FONT_DATE_FCTX",
-          "targetPlatforms": null,
+          "targetPlatforms": [
+            "basalt",
+            "chalk",
+            "emery",
+            "gabbro"
+          ],
+          "type": "raw"
+        },
+        {
+          "type": "raw",
+          "name": "WEATHER_ICONS",
+          "file": "data/weather-icons.bin",
+          "targetPlatforms": [
+            "basalt",
+            "chalk",
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "file": "fonts/WeatherIcons-bitmap.ttf",
+          "name": "FONT_WEATHER_12",
+          "targetPlatforms": [
+            "diorite",
+            "flint"
+          ],
+          "type": "font",
+          "characterRegex": "[\uf002\uf003\uf005\uf006\uf00a\uf00b\uf00c\uf00d\uf00e\uf010\uf011\uf013\uf014\uf015\uf017\uf018\uf019\uf01a\uf01b\uf01c\uf01d\uf01e\uf025\uf026\uf02a\uf02b\uf02c\uf02d\uf02e\uf03e\uf041\uf04a\uf04c\uf050\uf051\uf052\uf056\uf062\uf072\uf073\uf076\uf07b\uf081\uf082\uf086\uf095\uf096\uf097\uf098\uf099\uf09a\uf09b\uf09c\uf09d\uf09e\uf09f\uf0a0\uf0a1\uf0a2\uf0a3\uf0a4\uf0a5\uf0a6\uf0a7\uf0a8\uf0a9\uf0aa\uf0ab\uf0ac\uf0ad\uf0ae\uf0af\uf0b0\uf0b2\uf0b4\uf0b5\uf0b6\uf0c8]"
+        },
+        {
+          "file": "fonts/WeatherIcons-bitmap.ttf",
+          "name": "FONT_WEATHER_16",
+          "targetPlatforms": [
+            "diorite",
+            "flint"
+          ],
+          "type": "font",
+          "characterRegex": "[\uf002\uf003\uf005\uf006\uf00a\uf00b\uf00c\uf00d\uf00e\uf010\uf011\uf013\uf014\uf015\uf017\uf018\uf019\uf01a\uf01b\uf01c\uf01d\uf01e\uf025\uf026\uf02a\uf02b\uf02c\uf02d\uf02e\uf03e\uf041\uf04a\uf04c\uf050\uf051\uf052\uf056\uf062\uf072\uf073\uf076\uf07b\uf081\uf082\uf086\uf095\uf096\uf097\uf098\uf099\uf09a\uf09b\uf09c\uf09d\uf09e\uf09f\uf0a0\uf0a1\uf0a2\uf0a3\uf0a4\uf0a5\uf0a6\uf0a7\uf0a8\uf0a9\uf0aa\uf0ab\uf0ac\uf0ad\uf0ae\uf0af\uf0b0\uf0b2\uf0b4\uf0b5\uf0b6\uf0c8]"
+        },
+        {
+          "type": "raw",
+          "name": "CONTHRAX_ACCENTS",
+          "file": "data/Conthrax-accents.bin",
+          "targetPlatforms": [
+            "basalt",
+            "chalk",
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "file": "images/bg-rose-basalt.bin",
+          "name": "BG_ROSE",
+          "targetPlatforms": [
+            "basalt"
+          ],
+          "type": "raw"
+        },
+        {
+          "file": "images/bg-rose-chalk.bin",
+          "name": "BG_ROSE",
+          "targetPlatforms": [
+            "chalk"
+          ],
+          "type": "raw"
+        },
+        {
+          "file": "images/bg-rose-emery.bin",
+          "name": "BG_ROSE",
+          "targetPlatforms": [
+            "emery"
+          ],
+          "type": "raw"
+        },
+        {
+          "file": "images/bg-rose-gabbro.bin",
+          "name": "BG_ROSE",
+          "targetPlatforms": [
+            "gabbro"
+          ],
+          "type": "raw"
+        },
+        {
+          "file": "images/bg-sunburst-basalt.bin",
+          "name": "BG_SUNBURST",
+          "targetPlatforms": [
+            "basalt"
+          ],
+          "type": "raw"
+        },
+        {
+          "file": "images/bg-sunburst-chalk.bin",
+          "name": "BG_SUNBURST",
+          "targetPlatforms": [
+            "chalk"
+          ],
+          "type": "raw"
+        },
+        {
+          "file": "images/bg-sunburst-emery.bin",
+          "name": "BG_SUNBURST",
+          "targetPlatforms": [
+            "emery"
+          ],
+          "type": "raw"
+        },
+        {
+          "file": "images/bg-sunburst-gabbro.bin",
+          "name": "BG_SUNBURST",
+          "targetPlatforms": [
+            "gabbro"
+          ],
+          "type": "raw"
+        },
+        {
+          "file": "images/bg-hammered-basalt.bin",
+          "name": "BG_HAMMERED",
+          "targetPlatforms": [
+            "basalt"
+          ],
+          "type": "raw"
+        },
+        {
+          "file": "images/bg-hammered-chalk.bin",
+          "name": "BG_HAMMERED",
+          "targetPlatforms": [
+            "chalk"
+          ],
+          "type": "raw"
+        },
+        {
+          "file": "images/bg-hammered-emery.bin",
+          "name": "BG_HAMMERED",
+          "targetPlatforms": [
+            "emery"
+          ],
+          "type": "raw"
+        },
+        {
+          "file": "images/bg-hammered-gabbro.bin",
+          "name": "BG_HAMMERED",
+          "targetPlatforms": [
+            "gabbro"
+          ],
+          "type": "raw"
+        },
+        {
+          "file": "images/bg-fume-basalt.bin",
+          "name": "BG_FUME",
+          "targetPlatforms": [
+            "basalt"
+          ],
+          "type": "raw"
+        },
+        {
+          "file": "images/bg-fume-chalk.bin",
+          "name": "BG_FUME",
+          "targetPlatforms": [
+            "chalk"
+          ],
+          "type": "raw"
+        },
+        {
+          "file": "images/bg-fume-emery.bin",
+          "name": "BG_FUME",
+          "targetPlatforms": [
+            "emery"
+          ],
+          "type": "raw"
+        },
+        {
+          "file": "images/bg-fume-gabbro.bin",
+          "name": "BG_FUME",
+          "targetPlatforms": [
+            "gabbro"
+          ],
+          "type": "raw"
+        },
+        {
+          "file": "images/bg-enamel-basalt.bin",
+          "name": "BG_ENAMEL",
+          "targetPlatforms": [
+            "basalt"
+          ],
+          "type": "raw"
+        },
+        {
+          "file": "images/bg-enamel-chalk.bin",
+          "name": "BG_ENAMEL",
+          "targetPlatforms": [
+            "chalk"
+          ],
+          "type": "raw"
+        },
+        {
+          "file": "images/bg-enamel-emery.bin",
+          "name": "BG_ENAMEL",
+          "targetPlatforms": [
+            "emery"
+          ],
+          "type": "raw"
+        },
+        {
+          "file": "images/bg-enamel-gabbro.bin",
+          "name": "BG_ENAMEL",
+          "targetPlatforms": [
+            "gabbro"
+          ],
+          "type": "raw"
+        },
+        {
+          "file": "images/bg-textured-basalt.bin",
+          "name": "BG_TEXTURED",
+          "targetPlatforms": [
+            "basalt"
+          ],
+          "type": "raw"
+        },
+        {
+          "file": "images/bg-textured-chalk.bin",
+          "name": "BG_TEXTURED",
+          "targetPlatforms": [
+            "chalk"
+          ],
+          "type": "raw"
+        },
+        {
+          "file": "images/bg-textured-emery.bin",
+          "name": "BG_TEXTURED",
+          "targetPlatforms": [
+            "emery"
+          ],
+          "type": "raw"
+        },
+        {
+          "file": "images/bg-textured-gabbro.bin",
+          "name": "BG_TEXTURED",
+          "targetPlatforms": [
+            "gabbro"
+          ],
           "type": "raw"
         }
       ]
-    }
+    },
+    "usesPermissions": [
+      {
+        "name": "Internet",
+        "parameters": {
+          "domains": [
+            "open-meteo.com",
+            "openweathermap.org"
+          ]
+        },
+        "reason": "To get the weather, if you choose to show it",
+        "required": false
+      },
+      {
+        "name": "Internet",
+        "parameters": {
+          "domains": [
+            "photon.komoot.io"
+          ]
+        },
+        "reason": "To find places when you search for a weather location in settings",
+        "required": false
+      },
+      {
+        "name": "Health",
+        "reason": "To show your steps, if you choose them for a line",
+        "required": false
+      },
+      {
+        "name": "Location",
+        "reason": "To get the weather, sunrise and sunset where you are, when no location is set in settings, or a Pebble app complication that depends on where you are",
+        "required": false
+      },
+      {
+        "name": "Calendar",
+        "reason": "To show a calendar complication (e.g. your next event) from the Pebble app, if you choose one",
+        "required": false
+      },
+      {
+        "name": "ReadMusic",
+        "reason": "To show what's playing from the Pebble app's complications, if you choose it",
+        "required": false
+      },
+      {
+        "name": "ReadWatchSettings",
+        "reason": "To show a watch setting from the Pebble app's complications, if you choose one",
+        "required": false
+      }
+    ]
   }
 }
